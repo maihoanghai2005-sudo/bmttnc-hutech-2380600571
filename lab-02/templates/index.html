@@ -1,21 +1,243 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 <head>
-    <title>Thực hành An toàn thông tin nâng cao</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thực hành An toàn thông tin nâng cao - HUTECH</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Roboto', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 0;
+        }
+        
+        .container {
+            max-width: 1200px;
+        }
+        
+        .main-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+            animation: fadeInUp 0.6s ease;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .logo {
+            width: 120px;
+            margin-bottom: 20px;
+            filter: brightness(0) invert(1);
+            transition: transform 0.3s ease;
+        }
+        
+        .logo:hover {
+            transform: scale(1.05);
+        }
+        
+        .title {
+            color: white;
+            font-weight: 700;
+            font-size: 28px;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .subtitle {
+            color: rgba(255,255,255,0.9);
+            font-size: 16px;
+            margin-top: 10px;
+        }
+        
+        .content {
+            padding: 40px;
+            background: #f8f9fa;
+        }
+        
+        .cipher-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+        
+        .cipher-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px 20px;
+            text-align: center;
+            text-decoration: none;
+            color: #333;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            display: block;
+        }
+        
+        .cipher-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            text-decoration: none;
+            color: #2a5298;
+        }
+        
+        .cipher-icon {
+            font-size: 50px;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+        
+        .cipher-name {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .cipher-desc {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 0;
+        }
+        
+        .badge-new {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #28a745;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .footer {
+            background: #2c3e50;
+            padding: 20px;
+            text-align: center;
+            color: rgba(255,255,255,0.7);
+            font-size: 14px;
+        }
+        
+        .coming-soon {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        
+        .coming-soon:hover {
+            transform: translateY(0);
+        }
+        
+        h4 {
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 30px;
+            color: #2c3e50;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        h4:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 3px;
+        }
+        
+        @media (max-width: 768px) {
+            .content {
+                padding: 20px;
+            }
+            .title {
+                font-size: 22px;
+            }
+            .cipher-name {
+                font-size: 18px;
+            }
+        }
+    </style>
 </head>
 <body>
     <div class="container">
-        <img src="https://file1.hutech.edu.vn/file/editor/homepage/stories/hinh34/logo%20CMYK-01.png" alt="hutech" 
-             style="display: block; margin-left: auto; margin-right: auto; width: 30%;">
-        <h4 style="font-weight: bold; text-align: center;">BÀI THỰC HÀNH BẢO MẬT THÔNG TIN NÂNG CAO</h4>
-        <ul style="margin-top: 30px;">
-            <li><a href="caesar">Ceasar Cipher</a></li>
-            <!-- <li><a href="rsa">RSA Cipher</a></li> -->
-            <li><a href="playfair">Playfair Cipher</a></li>
-            <li><a href="railfence">Rail Fence Cipher</a></li>
-            <li><a href="vigenere">Vigenère Cipher</a></li>
-        </ul>
+        <div class="main-card">
+            <div class="header">
+                <img src="https://file1.hutech.edu.vn/file/editor/homepage/stories/hinh34/logo%20CMYK-01.png" 
+                     alt="HUTECH Logo" 
+                     class="logo">
+                <h1 class="title">BẢO MẬT THÔNG TIN NÂNG CAO</h1>
+                <p class="subtitle">Mai Nguyễn Hoàng Hải - 2380600571</p>
+            </div>
+            
+            <div class="content">
+                <h4>📚 CÁC THUẬT TOÁN MÃ HÓA</h4>
+                <div class="cipher-grid">
+                    <!-- Caesar Cipher -->
+                    <a href="caesar" class="cipher-card">
+                        <div class="cipher-icon">🔐</div>
+                        <div class="cipher-name">Caesar Cipher</div>
+                        <div class="cipher-desc">Mã hóa thay thế đơn giản với dịch chuyển ký tự</div>
+                    </a>
+                    
+                    <!-- Playfair Cipher -->
+                    <a href="playfair" class="cipher-card">
+                        <div class="cipher-icon">🎭</div>
+                        <div class="cipher-name">Playfair Cipher</div>
+                        <div class="cipher-desc">Mã hóa theo cặp ký tự với ma trận 5x5</div>
+                    </a>
+                    
+                    <!-- Rail Fence Cipher -->
+                    <a href="railfence" class="cipher-card">
+                        <div class="cipher-icon">🚂</div>
+                        <div class="cipher-name">Rail Fence Cipher</div>
+                        <div class="cipher-desc">Mã hóa theo đường chéo zíc zắc</div>
+                    </a>
+                    
+                    <!-- Vigenère Cipher -->
+                    <a href="vigenere" class="cipher-card">
+                        <div class="cipher-icon">🗝️</div>
+                        <div class="cipher-name">Vigenère Cipher</div>
+                        <div class="cipher-desc">Mã hóa dùng khóa lặp, an toàn hơn Caesar</div>
+                    </a>
+                    
+                  
+                    
+                </div>
+            </div>
+            
+            <div class="footer">
+                <p>© 2024 - Đại học Công nghệ TP.HCM (HUTECH) | Bộ môn Bảo mật Thông tin</p>
+                <p style="font-size: 12px; margin-top: 5px;">Thực hành Bảo mật thông tin nâng cao - Lab 03</p>
+            </div>
+        </div>
     </div>
+    
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

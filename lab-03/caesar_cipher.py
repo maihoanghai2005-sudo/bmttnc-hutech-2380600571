@@ -21,7 +21,7 @@ class MyApp(QMainWindow):
             response = requests.post(url, json=payload)
             if response.status_code == 200:
                 data = response.json()
-                self.ui.txt_cipher.setPlainText(data["encrypted_message"])
+                self.ui.txt_cipher.setPlainText(data["encrypted_text"])  # ← SỬA Ở ĐÂY
                 
                 msg = QMessageBox()
                 msg.setIcon(QMessageBox.Information)
@@ -30,7 +30,7 @@ class MyApp(QMainWindow):
             else:
                 print("Error while calling API")
         except requests.exceptions.RequestException as e:
-            print("Error: %s" % e.message)
+            print("Error: %s" % e)
 
     def call_api_decrypt(self):
         url = "http://127.0.0.1:5000/api/caesar/decrypt"
@@ -42,7 +42,7 @@ class MyApp(QMainWindow):
             response = requests.post(url, json=payload)
             if response.status_code == 200:
                 data = response.json()
-                self.ui.txt_plain.setPlainText(data["decrypted_message"])
+                self.ui.txt_plain.setPlainText(data["decrypted_text"])  # ← SỬA Ở ĐÂY
                 
                 msg = QMessageBox()
                 msg.setIcon(QMessageBox.Information)
@@ -51,7 +51,7 @@ class MyApp(QMainWindow):
             else:
                 print("Error while calling API")
         except requests.exceptions.RequestException as e:
-            print("Error: %s" % e.message)
+            print("Error: %s" % e)
 
 if __name__ == "__main__":
     app = QApplication(sys.argv)

@@ -9,14 +9,19 @@ class CaesarCipher:
         encrypted_text = []
         try:
             key = int(key)  # Đảm bảo key là số nguyên
+            
+            # Ràng buộc: key phải trong khoảng 0-25
+            if key < 0 or key > 25:
+                return "Lỗi: Key phải nằm trong khoảng 0 đến 25"
+            
             for letter in text:
-                if letter.upper() in self.alphabet:  # Kiểm tra chữ hoa trong bảng chữ cái
+                if letter.upper() in self.alphabet:
                     letter_index = self.alphabet.index(letter.upper())
                     output_index = (letter_index + key) % self.alphabet_len
                     output_letter = self.alphabet[output_index]
                     encrypted_text.append(output_letter if letter.isupper() else output_letter.lower())
                 else:
-                    encrypted_text.append(letter)  # Giữ nguyên dấu câu và khoảng trắng
+                    encrypted_text.append(letter)
         except ValueError as e:
             return f"Lỗi: {e}"
         return "".join(encrypted_text)
@@ -25,6 +30,11 @@ class CaesarCipher:
         decrypted_text = []
         try:
             key = int(key)  # Đảm bảo key là số nguyên
+            
+            # Ràng buộc: key phải trong khoảng 0-25
+            if key < 0 or key > 25:
+                return "Lỗi: Key phải nằm trong khoảng 0 đến 25"
+            
             for letter in text:
                 if letter.upper() in self.alphabet:
                     letter_index = self.alphabet.index(letter.upper())

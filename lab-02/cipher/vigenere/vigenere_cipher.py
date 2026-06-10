@@ -3,6 +3,13 @@ class VigenereCipher:
         pass
 
     def encrypt_text(self, plain_text, key):
+        # Ràng buộc: key chỉ được chứa chữ cái
+        if not key or not isinstance(key, str):
+            raise ValueError("Key không được để trống")
+        
+        if not key.isalpha():
+            raise ValueError("Key chỉ được chứa chữ cái (A-Z, a-z), không chứa số hoặc ký tự đặc biệt")
+        
         encrypted_text = ""
         key_index = 0
         for char in plain_text:
@@ -18,6 +25,13 @@ class VigenereCipher:
         return encrypted_text
 
     def decrypt_text(self, encrypted_text, key):
+        # Ràng buộc: key chỉ được chứa chữ cái
+        if not key or not isinstance(key, str):
+            raise ValueError("Key không được để trống")
+        
+        if not key.isalpha():
+            raise ValueError("Key chỉ được chứa chữ cái (A-Z, a-z), không chứa số hoặc ký tự đặc biệt")
+        
         decrypted_text = ""
         key_index = 0
         for char in encrypted_text:
